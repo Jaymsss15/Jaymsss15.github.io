@@ -1,752 +1,860 @@
-// Dicionário de Traduções
-const translations = {
-    en: {
-        // Navigation
-        "nav-home": "Home",
-        "nav-about": "About",
-        "nav-plugins": "Audio Plugins",
-        "nav-projects": "Other Projects",
-        "nav-contact": "Contact",
-
-        // Profile
-        role: "Software Developer & Audio Engineer",
-        "hero-hello": "Hello, I'm",
-        "rot-prefix": "I build",
-        "rot-words": ["audio plugins", "web apps", "games", "music"],
-        "hl-projects": "Software &amp; music",
-        "hl-about": "Journey &amp; toolkit",
-        "cta-work": "Featured Work",
-        "cta-contact": "Get in Touch",
-
-        // About
-        "about-subtitle": "Get to know more",
-        "about-title": "About Me",
-        "about-lead":
-            "I build software where <em>code meets sound</em>: from audio plugins in C++ and JUCE to web apps and games.",
-        "journey-title": "Journey",
-        "tl-now-kicker": "Now",
-        "tl-now-title": "Audio Plugin Development",
-        "tl-now-desc":
-            'Developing <a href="#featured-plugin" class="company-link" data-plugin-link="alma">ALMA</a> and <a href="#featured-plugin" class="company-link" data-plugin-link="tmverb">TMVerb</a> in C++ and JUCE, from the DSP engine to the interface design and preset system.',
-        "tl-msc-kicker": "Master's · Internship",
-        "edu-msc": "MSc in Sound Design and Music Computing",
-        "tl-msc-role":
-            'Audio Plugin Developer at <a href="https://coletivocriativo.pt/" target="_blank" rel="noopener noreferrer" class="company-link">Coletivo Criativo</a>',
-        "tl-msc-desc":
-            "Started ALMA during my master's internship: an all-in-one plugin that makes multi-effect processing approachable for beginners.",
-        "tl-bsc-kicker": "Bachelor's · Internship",
-        "edu-bsc": "BSc in Computer Science and Engineering",
-        "tl-bsc-role":
-            'Game Developer at <a href="https://neuroinova.com/pt/home/" target="_blank" rel="noopener noreferrer" class="company-link">NeuroInova</a>',
-        "tl-bsc-points":
-            "<li>Modernized legacy games, migrating them from CreateJS to Konva.js</li><li>Converted the full tech stack of the core game mechanics</li><li>Researched unit testing tools, debugged and implemented new levels</li>",
-        "toolkit-title": "Toolkit",
-        "toolkit-audio": "Audio &amp; DSP",
-        "toolkit-web": "Web &amp; Games",
-        "toolkit-design": "Design",
-        "interests-title": "Beyond Code",
-        "int-producer": "Music Producer",
-        "int-producer-desc":
-            "Electronic music, sound design, mixing &amp; mastering",
-        "int-guitar": "Guitarist",
-        "int-guitar-desc": "Live in cover &amp; event bands",
-
-        // Audio Plugins
-        "plugins-subtitle": "Featured Projects",
-        "plugins-title": "Audio Plugins",
-
-        // ALMA
-        "alma-kind": "All-in-one processor",
-        "alma-desc":
-            '<strong>ALMA</strong> is an all-in-one audio plugin developed in C++ and JUCE. Each of its 5 core macro modules handles a parallel chain of 3 independent effects, allowing users to toggle, stack, and fine-tune individual sub-parameters. It features an adaptive UI layer ("ALMA mode") that translates standard DSP parameters into intuitive terminology for beginners. It includes a factory bank and native custom preset serialization.',
-        "alma-stat-1": "Macro modules",
-        "alma-stat-2": "Independent effects",
-        "alma-stat-3": "UI modes",
-        "alma-video-caption":
-            'A music production remake of "Magia" by Pedro Gonçalves, demonstrating some of the sound shaping capabilities of the ALMA audio plugin.',
-
-        // TMVerb
-        "tmverb-kind": "Algorithmic reverb",
-        "tmverb-desc":
-            "<strong>TMVerb</strong> is an algorithmic stereo reverb developed in C++ and JUCE, built around a custom 8-line Feedback Delay Network: all-pass diffusers feed modulated delay lines with in-loop high-frequency damping and a Hadamard feedback matrix, keeping tails dense and smooth from tight rooms to 20-second ambient washes. Four main knobs (Pre-Delay, Decay, Tone and Mix) shape the core sound, while a three-mode XY pad controls six more parameters in pairs. It ships with 9 factory presets tuned for mono compatibility and stability from 44.1 to 96 kHz, plus custom preset saving.",
-        "tmverb-stat-1": "Delay lines (FDN)",
-        "tmverb-stat-2": "XY pad modes",
-        "tmverb-stat-3": "Factory presets",
-        "tmverb-stat-4": "Max decay",
-        "tmverb-flow-title": "Signal flow",
-        "flow-input": "Input",
-        "tmverb-xy-title": "One XY pad, three modes",
-        "tmverb-xy-hint": "Drag inside a pad to try it",
-        "xy-space-desc": "Room size and stereo width of the tail.",
-        "xy-spectral-desc":
-            "Low cut and high-frequency damping inside the loop.",
-        "xy-dynamics-desc":
-            "Ducks the tail under the dry signal, or gates it for 80s-style drums.",
-
-        // Other Projects
-        "projects-subtitle": "Explore My",
-        "projects-title": "Other Projects",
-        "filter-all": "All",
-        "filter-software": "Software",
-        "filter-music": "Music",
-        "music-kicker": "Music Production · Original Track",
-        "music-desc-1":
-            "Original electronic dance music track featuring custom synth sound design, mixing, and mastering.",
-        "music-more": "More on YouTube",
-        "kicker-game": "Web Game",
-        "kicker-web": "Web Platform",
-        "kicker-console": "Console Game",
-        "ttt-title": "Ultimate Tic-Tac-Toe",
-        "ttt-desc":
-            "A strategic twist on the classic game built with JavaScript.",
-        "re-title": "Real Estate Website",
-        "re-desc": "Web platform for property listings and management.",
-        "ag-title": "Animals Game",
-        "ag-desc": "Interactive project focused on core game logic.",
-
-        // Games (Sueca)
-        "nav-games": "Games",
-        "hl-games": "Sueca · card game",
-        "games-subtitle": "Featured Game",
-        "games-title": "Games",
-        "sueca-kind": "Card game · Windows",
-        "sueca-desc":
-            "<strong>Sueca</strong> is the classic Portuguese card game, built from scratch in Godot. You and the bot across the table take on the other pair, following the ritual of a real table: shuffle, cut, and deal from the top or the bottom of the deck to set the trump. Matches go from 1 to 10 games, with traditional <em>capote</em> and <em>bandeira</em> scoring, a hand history and a built-in animated tutorial.",
-        "sueca-download": "Download for Windows",
-        "sueca-github": "View on GitHub",
-        "sueca-note": "Free · Windows 10/11 · English &amp; Portuguese",
-        "sueca-stat-1": "Cards in the deck",
-        "sueca-stat-2": "Bot players",
-        "sueca-stat-3": "Points per hand",
-        "sueca-stat-4": 'Games to a "Moca"',
-        "sueca-flow-title": "How a hand plays out",
-        "sueca-flow-1": "Shuffle",
-        "sueca-flow-2": "Cut",
-        "sueca-flow-3": "Deal",
-        "sueca-flow-4": "Trump",
-        "sueca-flow-5": "10 tricks",
-        "sueca-flow-6": "Score",
-
-        // Contact
-        "contact-subtitle": "Get in touch",
-        "contact-title": "Let's build something that <em>sounds</em> good.",
-        "contact-text":
-            "Have a project, a role or an idea in mind? Send me a message and let's talk.",
-        copy: "Copy",
-        copied: "Copied!",
-
-        // Footer
-        "footer-rights": "© 2026 Tiago Marques. All rights reserved.",
-    },
-    pt: {
-        // Navigation
-        "nav-home": "Início",
-        "nav-about": "Sobre Mim",
-        "nav-plugins": "Plugins de Áudio",
-        "nav-projects": "Outros Projetos",
-        "nav-contact": "Contacto",
-
-        // Profile
-        role: "Engenheiro Informático & Engenheiro de Áudio",
-        "hero-hello": "Olá, eu sou o",
-        "rot-prefix": "Crio",
-        "rot-words": ["plugins de áudio", "aplicações web", "jogos", "música"],
-        "hl-projects": "Software e música",
-        "hl-about": "Percurso e ferramentas",
-        "cta-work": "Projetos em Destaque",
-        "cta-contact": "Entrar em Contacto",
-
-        // About
-        "about-subtitle": "Conhece mais",
-        "about-title": "Sobre Mim",
-        "about-lead":
-            "Desenvolvo software onde <em>o código encontra o som</em>: de plugins de áudio em C++ e JUCE a aplicações web e jogos.",
-        "journey-title": "Percurso",
-        "tl-now-kicker": "Atualmente",
-        "tl-now-title": "Desenvolvimento de Plugins de Áudio",
-        "tl-now-desc":
-            'A desenvolver o <a href="#featured-plugin" class="company-link" data-plugin-link="alma">ALMA</a> e o <a href="#featured-plugin" class="company-link" data-plugin-link="tmverb">TMVerb</a> em C++ e JUCE, do motor de DSP ao design da interface e ao sistema de presets.',
-        "tl-msc-kicker": "Mestrado · Estágio",
-        "edu-msc": "Mestrado em Computação Musical e Design de Som",
-        "tl-msc-role":
-            'Developer de Plugins de Áudio no <a href="https://coletivocriativo.pt/" target="_blank" rel="noopener noreferrer" class="company-link">Coletivo Criativo</a>',
-        "tl-msc-desc":
-            "Iniciei o ALMA durante o estágio curricular do mestrado: um plugin all-in-one que torna o processamento multi-efeitos acessível a iniciantes.",
-        "tl-bsc-kicker": "Licenciatura · Estágio",
-        "edu-bsc": "Licenciatura em Engenharia Informática",
-        "tl-bsc-role":
-            'Game Developer na <a href="https://neuroinova.com/pt/home/" target="_blank" rel="noopener noreferrer" class="company-link">NeuroInova</a>',
-        "tl-bsc-points":
-            "<li>Modernização de jogos, migrando-os de CreateJS para Konva.js</li><li>Conversão completa da arquitetura das mecânicas principais</li><li>Investigação de ferramentas de testes unitários, depuração e novos níveis</li>",
-        "toolkit-title": "Ferramentas",
-        "toolkit-audio": "Áudio &amp; DSP",
-        "toolkit-web": "Web &amp; Jogos",
-        "toolkit-design": "Design",
-        "interests-title": "Para Além do Código",
-        "int-producer": "Produtor Musical",
-        "int-producer-desc":
-            "Música eletrónica, design de som, mistura e masterização",
-        "int-guitar": "Guitarrista",
-        "int-guitar-desc": "Ao vivo em bandas de covers e festas de baile",
-
-        // Audio Plugins
-        "plugins-subtitle": "Projetos em Destaque",
-        "plugins-title": "Plugins de Áudio",
-
-        // ALMA
-        "alma-kind": "Processador all-in-one",
-        "alma-desc":
-            '<strong>ALMA</strong> é um plugin de processamento de áudio desenvolvido em C++ e JUCE. Cada um dos seus 5 módulos macro gere uma cadeia paralela de 3 efeitos independentes, permitindo aos utilizadores alternar, acumular e ajustar sub-parâmetros individuais. Apresenta uma camada de UI adaptativa ("Modo ALMA") que traduz parâmetros padrão de DSP para uma terminologia intuitiva para iniciantes. Inclui presets de fábrica e serialização nativa de presets personalizados.',
-        "alma-stat-1": "Módulos macro",
-        "alma-stat-2": "Efeitos independentes",
-        "alma-stat-3": "Modos de interface",
-        "alma-video-caption":
-            'Remake de produção musical do tema "Magia" de Pedro Gonçalves, demonstrando algumas das capacidades de modelação de som do plugin ALMA.',
-
-        // TMVerb
-        "tmverb-kind": "Reverb algorítmico",
-        "tmverb-desc":
-            "<strong>TMVerb</strong> é um reverb algorítmico estéreo desenvolvido em C++ e JUCE, construído em torno de uma Feedback Delay Network própria com 8 linhas: difusores all-pass alimentam linhas de atraso moduladas, com amortecimento de agudos dentro do loop e uma matriz de feedback de Hadamard, garantindo caudas densas e suaves, desde salas pequenas até ambientes de 20 segundos. Quatro knobs principais (Pre-Delay, Decay, Tone e Mix) definem o som base, enquanto um XY pad com três modos controla mais seis parâmetros em pares. Inclui 9 presets de fábrica afinados para compatibilidade mono e estabilidade de 44.1 a 96 kHz, além da gravação de presets personalizados.",
-        "tmverb-stat-1": "Linhas de atraso (FDN)",
-        "tmverb-stat-2": "Modos do XY pad",
-        "tmverb-stat-3": "Presets de fábrica",
-        "tmverb-stat-4": "Decay máximo",
-        "tmverb-flow-title": "Cadeia de sinal",
-        "flow-input": "Entrada",
-        "tmverb-xy-title": "Um XY pad, três modos",
-        "tmverb-xy-hint": "Arrasta dentro de um pad para experimentar",
-        "xy-space-desc": "Tamanho da sala e largura estéreo da cauda.",
-        "xy-spectral-desc": "Low cut e amortecimento de agudos dentro do loop.",
-        "xy-dynamics-desc":
-            "Baixa a cauda enquanto o sinal seco toca, ou corta-a com gate ao estilo dos anos 80.",
-
-        // Other Projects
-        "projects-subtitle": "Explora os Meus",
-        "projects-title": "Outros Projetos",
-        "filter-all": "Todos",
-        "filter-software": "Software",
-        "filter-music": "Música",
-        "music-kicker": "Produção Musical · Tema Original",
-        "music-desc-1":
-            "Tema original de música eletrónica com design de som personalizado em sintetizadores, mistura e masterização.",
-        "music-more": "Mais no YouTube",
-        "kicker-game": "Jogo Web",
-        "kicker-web": "Plataforma Web",
-        "kicker-console": "Jogo de Consola",
-        "ttt-title": "Ultimate Tic-Tac-Toe",
-        "ttt-desc":
-            "Uma versão estratégica do jogo clássico construída em JavaScript.",
-        "re-title": "Site Imobiliário",
-        "re-desc": "Plataforma web para listagem e gestão de imóveis.",
-        "ag-title": "Jogo dos Animais",
-        "ag-desc": "Projeto interativo focado na lógica do jogo.",
-
-        // Games (Sueca)
-        "nav-games": "Jogos",
-        "hl-games": "Sueca · jogo de cartas",
-        "games-subtitle": "Jogo em Destaque",
-        "games-title": "Jogos",
-        "sueca-kind": "Jogo de cartas · Windows",
-        "sueca-desc":
-            "A <strong>Sueca</strong> é o clássico jogo de cartas português, feito de raiz em Godot. Tu e o bot da frente jogam contra a outra dupla, com o ritual de uma mesa a sério: baralhar, partir e dar por cima ou por baixo, o que decide o trunfo. As partidas vão de 1 a 10 jogos, com a pontuação tradicional de <em>capote</em> e <em>bandeira</em>, histórico da mão e um tutorial animado integrado.",
-        "sueca-download": "Download para Windows",
-        "sueca-github": "Ver no GitHub",
-        "sueca-note": "Grátis · Windows 10/11 · Português e Inglês",
-        "sueca-stat-1": "Cartas no baralho",
-        "sueca-stat-2": "Jogadores bot",
-        "sueca-stat-3": "Pontos por mão",
-        "sueca-stat-4": 'Jogos para uma "Moca"',
-        "sueca-flow-title": "Como corre uma mão",
-        "sueca-flow-1": "Baralhar",
-        "sueca-flow-2": "Partir",
-        "sueca-flow-3": "Dar",
-        "sueca-flow-4": "Trunfo",
-        "sueca-flow-5": "10 vazas",
-        "sueca-flow-6": "Pontuação",
-
-        // Contact
-        "contact-subtitle": "Fala comigo",
-        "contact-title": "Vamos criar algo que <em>soe</em> bem.",
-        "contact-text":
-            "Tens um projeto, uma vaga ou uma ideia em mente? Envia-me uma mensagem e falamos.",
-        copy: "Copiar",
-        copied: "Copiado!",
-
-        // Footer
-        "footer-rights": "© 2026 Tiago Marques. Todos os direitos reservados.",
-    },
-};
-
-let currentLang = "en";
-
-function toggleLanguage() {
-    currentLang = currentLang === "en" ? "pt" : "en";
-    document.documentElement.lang = currentLang;
-
-    const textSpans = document.querySelectorAll(".lang-text");
-    textSpans.forEach(
-        (span) => (span.textContent = currentLang === "pt" ? "PT" : "EN"),
-    );
-
-    document.querySelectorAll("[data-i18n]").forEach((element) => {
-        const key = element.getAttribute("data-i18n");
-        const value =
-            translations[currentLang] && translations[currentLang][key];
-        if (typeof value === "string") {
-            element.innerHTML = value;
-        }
-    });
-
-    document.dispatchEvent(new Event("langchange"));
-}
-
-/* ==========================================================================
-   AUDIO PLUGINS: seletor, contadores e XY pads do TMVerb
-   ========================================================================== */
-(function () {
-    const reduceMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)",
-    ).matches;
-
-    // ---- Seletor de plugin (ALMA / TMVerb) ---------------------------------
-    const switcher = document.querySelector(".plugin-switch");
-    if (!switcher) return;
-    const tabs = [...switcher.querySelectorAll(".plugin-tab")];
-
-    function selectPlugin(name, focus = false) {
-        const tab = tabs.find((t) => t.dataset.plugin === name);
-        if (!tab) return;
-
-        switcher.dataset.active = name;
-        document.querySelector(".plugins").dataset.active = name;
-
-        tabs.forEach((t) => {
-            const on = t === tab;
-            t.setAttribute("aria-selected", on);
-            t.tabIndex = on ? 0 : -1;
-
-            const panel = document.getElementById(
-                t.getAttribute("aria-controls"),
-            );
-            if (on) {
-                panel.hidden = false;
-                panel.classList.remove("is-active");
-                void panel.offsetWidth; // reinicia a animação de entrada
-                panel.classList.add("is-active");
-            } else {
-                panel.hidden = true;
-                panel.classList.remove("is-active");
-            }
-        });
-
-        if (focus) tab.focus();
-    }
-
-    tabs.forEach((tab) => {
-        tab.addEventListener("click", () => selectPlugin(tab.dataset.plugin));
-        tab.addEventListener("keydown", (e) => {
-            if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-            e.preventDefault();
-            const i = tabs.indexOf(tab);
-            const next =
-                tabs[
-                    (i + (e.key === "ArrowRight" ? 1 : -1) + tabs.length) %
-                        tabs.length
-                ];
-            selectPlugin(next.dataset.plugin, true);
-        });
-    });
-
-    // Links no texto (ex.: "TMVerb" no About) abrem diretamente o plugin certo
-    document.addEventListener("click", (e) => {
-        const link = e.target.closest("[data-plugin-link]");
-        if (link) selectPlugin(link.dataset.pluginLink);
-    });
-
-    // ---- Contadores dos números (animam sempre que ficam visíveis) ---------
-    function countUp(el) {
-        const target = Number(el.dataset.count);
-        const suffix = el.dataset.suffix || "";
-        if (reduceMotion) {
-            el.textContent = target + suffix;
-            return;
-        }
-        const duration = 900;
-        const start = performance.now();
-        function frame(now) {
-            const t = Math.min(1, (now - start) / duration);
-            const eased = 1 - Math.pow(1 - t, 3);
-            el.textContent = Math.round(target * eased) + suffix;
-            if (t < 1) requestAnimationFrame(frame);
-        }
-        requestAnimationFrame(frame);
-    }
-
-    const statObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-                entry.target.querySelectorAll(".stat-num").forEach(countUp);
-            }
-        });
-    });
-    document
-        .querySelectorAll(".plugin-stats")
-        .forEach((list) => statObserver.observe(list));
-
-    // ---- XY pads do TMVerb (mesmos mapeamentos que Parameters.h) -----------
-    const fmt = {
-        space: (x, y) => [
-            "SIZE " + (0.3 + 1.2 * x).toFixed(2) + "x",
-            "WIDTH " + Math.round(200 * y) + " %",
-        ],
-        spectral: (x, y) => [
-            "LOW CUT " + Math.round(20 * Math.pow(40, x)) + " Hz",
-            "DAMPING " + Math.round(100 * y) + " %",
-        ],
-        dynamics: (x, y) => [
-            "DUCKING " + (-24 * x).toFixed(1) + " dB",
-            "GATE " + (y > 0.005 ? Math.round(-80 + 60 * y) + " dB" : "Off"),
-        ],
-    };
-
-    // Valores por defeito do plugin (os mesmos do createParameterLayout)
-    const defaults = {
-        space: [0.5, 0.5],
-        spectral: [0.2, 0.4],
-        dynamics: [0.0, 0.0],
-    };
-
-    const cards = [...document.querySelectorAll(".xy-card")].map((card, i) => {
-        const mode = card.dataset.mode;
-        return {
-            card,
-            mode,
-            pad: card.querySelector(".xy-pad"),
-            dot: card.querySelector(".xy-dot"),
-            rx: card.querySelector("[data-x]"),
-            ry: card.querySelector("[data-y]"),
-            x: defaults[mode][0],
-            y: defaults[mode][1],
-            phase: i * 2.1,
-            held: false,
-            idleAfter: 0,
-        };
-    });
-
-    function render(c) {
-        c.dot.style.left = c.x * 100 + "%";
-        c.dot.style.top = (1 - c.y) * 100 + "%";
-        const [tx, ty] = fmt[c.mode](c.x, c.y);
-        c.rx.textContent = tx;
-        c.ry.textContent = ty;
-    }
-
-    cards.forEach((c) => {
-        render(c);
-
-        const setFromPointer = (e) => {
-            const r = c.pad.getBoundingClientRect();
-            c.x = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
-            c.y = Math.min(1, Math.max(0, 1 - (e.clientY - r.top) / r.height));
-            render(c);
-        };
-
-        c.pad.addEventListener("pointerdown", (e) => {
-            c.held = true;
-            c.card.classList.add("is-held");
-            c.pad.setPointerCapture(e.pointerId);
-            setFromPointer(e);
-        });
-        c.pad.addEventListener("pointermove", (e) => {
-            if (c.held) setFromPointer(e);
-        });
-        const release = () => {
-            c.held = false;
-            c.card.classList.remove("is-held");
-            c.idleAfter = performance.now() + 2500; // espera antes de voltar a "flutuar"
-        };
-        c.pad.addEventListener("pointerup", release);
-        c.pad.addEventListener("pointercancel", release);
-    });
-
-    // Movimento "idle": cada ponto desenha uma curva de Lissajous lenta
-    if (!reduceMotion && cards.length) {
-        let running = false;
-        let last = 0;
-
-        function tick(now) {
-            if (!running) return;
-            const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
-            last = now;
-            cards.forEach((c) => {
-                if (c.held || now < c.idleAfter) return;
-                c.phase += dt * 0.35;
-                const tx = 0.5 + 0.38 * Math.sin(c.phase * 1.3);
-                const ty = 0.5 + 0.38 * Math.sin(c.phase * 0.9 + 1.2);
-                // aproxima-se suavemente da curva (sem saltos depois de largar)
-                c.x += (tx - c.x) * Math.min(1, dt * 2.5);
-                c.y += (ty - c.y) * Math.min(1, dt * 2.5);
-                render(c);
-            });
-            requestAnimationFrame(tick);
-        }
-
-        const xyObserver = new IntersectionObserver((entries) => {
-            const visible = entries.some((e) => e.isIntersecting);
-            if (visible && !running) {
-                running = true;
-                last = 0;
-                requestAnimationFrame(tick);
-            } else if (!visible) {
-                running = false;
-            }
-        });
-        xyObserver.observe(document.querySelector(".xy-grid"));
-    }
-})();
-
-/* ==========================================================================
-   ABOUT & OTHER PROJECTS: revelação ao aparecer e filtro
-   ========================================================================== */
-(function () {
-    // ---- Revelação: os elementos .reveal entram quando ficam visíveis ------
-    // Voltam a animar sempre que se regressa a essa página.
-    const revealObserver = new IntersectionObserver(
-        (entries) => {
-            entries.forEach((entry) => {
-                const panel = entry.target.closest(".panel");
-                if (entry.isIntersecting) entry.target.classList.add("in");
-                else if (panel && !panel.classList.contains("on"))
-                    entry.target.classList.remove("in");
-            });
-        },
-        { threshold: 0.12 },
-    );
-    document
-        .querySelectorAll(".reveal")
-        .forEach((el) => revealObserver.observe(el));
-
-    // ---- Filtro dos projetos (All / Software / Music) ----------------------
-    const filter = document.querySelector(".filter");
-    if (!filter) return;
-    const buttons = [...filter.querySelectorAll(".seg-btn")];
-    const cards = [...document.querySelectorAll(".work-card")];
-    const reduceMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)",
-    ).matches;
-
-    function applyFilter(cat) {
-        filter.dataset.active = cat;
-        buttons.forEach((b) =>
-            b.setAttribute("aria-pressed", b.dataset.filter === cat),
+{
+    const TM = window.TM,
+        Cases = window.Cases;
+    const $ = (s, r = document) => r.querySelector(s);
+    const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+    const esc = (s) =>
+        String(s).replace(
+            /[&<>"']/g,
+            (c) =>
+                ({
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    '"': "&quot;",
+                    "'": "&#39;",
+                })[c],
         );
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-        cards.forEach((card) => {
-            const show = cat === "all" || card.dataset.cat === cat;
-            if (show && card.hidden) {
-                card.hidden = false;
-                if (!reduceMotion) {
-                    card.classList.remove("in");
-                    void card.offsetWidth;
-                    requestAnimationFrame(() => card.classList.add("in"));
-                } else card.classList.add("in");
-            } else if (!show && !card.hidden) {
-                if (reduceMotion) {
-                    card.hidden = true;
-                    return;
-                }
-                card.classList.add("leaving");
-                setTimeout(() => {
-                    card.classList.remove("leaving");
-                    if (
-                        filter.dataset.active !== "all" &&
-                        card.dataset.cat !== filter.dataset.active
-                    )
-                        card.hidden = true;
-                }, 220);
-            }
+    /* ---------- Língua (lembrada entre visitas) ---------- */
+    let saved = null;
+    try {
+        saved = localStorage.getItem("tm-lang");
+    } catch {}
+    let lang =
+        saved === "pt" || saved === "en"
+            ? saved
+            : (navigator.language || "").toLowerCase().startsWith("pt")
+              ? "pt"
+              : "en";
+    let L = TM[lang];
+    const get = (path) =>
+        path.split(".").reduce((o, k) => (o ? o[k] : undefined), L);
+
+    /* ---------- Dados fixos dos projetos ---------- */
+    const P = {
+        alma: {
+            hash: "alma",
+            name: "ALMA",
+            img: "assets/alma.jpg",
+            w: "w-alma",
+            tags: ["C++", "JUCE", "DSP", "UI/UX (Figma)"],
+            macros: ["Clean", "Warm", "Modern", "Radio", "Emotional"],
+            video: "nO_8UWvaoDM",
+            // Efeitos de cada macro: [nome padrão, nome no modo ALMA]
+            fx: [
+                [
+                    ["Compressor", "Consistency"],
+                    ["Body Cut", "Mud Remover"],
+                    ["Harmonic Exciter", "Brightness"],
+                ],
+                [
+                    ["Tube Preamp", "Warmth"],
+                    ["Tape Saturation", "Vintage Texture"],
+                    ["Transformer", "Weight"],
+                ],
+                [
+                    ["Sidechain", "Pumping Effect"],
+                    ["Transient Shaper", "Snappy Punch"],
+                    ["Stereo Widener", "Width"],
+                ],
+                [
+                    ["Radio Bandpass", "Old Radio"],
+                    ["Bit-Reducer", "Digital Lo-Fi"],
+                    ["Vinyl Flutter", "Record Wobble"],
+                ],
+                [
+                    ["LPFilter", "Muffle Sound"],
+                    ["Reverb", "Large Room"],
+                    ["Delay", "Echo"],
+                ],
+            ],
+            // Presets de fábrica: valor de cada knob e efeitos ativos
+            presets: [
+                {
+                    name: "Default",
+                    knobs: [0, 0, 0, 0, 0],
+                    on: [
+                        [1, 0, 0],
+                        [1, 0, 0],
+                        [1, 0, 0],
+                        [1, 0, 0],
+                        [1, 0, 0],
+                    ],
+                },
+                {
+                    name: "Dreamy",
+                    knobs: [0.75, 0, 0, 0, 0.5],
+                    on: [
+                        [0, 1, 1],
+                        [0, 0, 0],
+                        [0, 0, 0],
+                        [0, 0, 0],
+                        [1, 1, 0],
+                    ],
+                },
+                {
+                    name: "Aggressive",
+                    knobs: [0.8, 1, 0, 0, 0],
+                    on: [
+                        [1, 0, 1],
+                        [1, 1, 1],
+                        [0, 0, 0],
+                        [0, 0, 0],
+                        [0, 0, 0],
+                    ],
+                },
+                {
+                    name: "Crunchy Radio",
+                    knobs: [0, 0.5, 0, 0.6, 0],
+                    on: [
+                        [0, 0, 0],
+                        [1, 0, 0],
+                        [0, 0, 0],
+                        [1, 1, 0],
+                        [0, 0, 0],
+                    ],
+                },
+            ],
+        },
+        tmverb: {
+            hash: "tmverb",
+            name: "TMVerb",
+            img: "assets/tmverb.jpg",
+            w: "w-verb",
+            tags: ["C++", "JUCE", "DSP", "FDN Reverb", "Custom UI"],
+        },
+        sueca: {
+            hash: "sueca",
+            name: "Sueca",
+            img: "assets/sueca-gameplay.jpg",
+            menu: "assets/sueca-menu.jpg",
+            icon: "assets/sueca-icon.png",
+            w: "w-sueca",
+            tags: ["Godot 4", "GDScript", "UI/UX"],
+            download: "https://github.com/Jaymsss15/Sueca/releases/latest",
+            repo: "https://github.com/Jaymsss15/Sueca",
+        },
+        fall: {
+            hash: "fall-for-you",
+            name: "Fall For You",
+            cat: "music",
+            video: "AyC844FDIXs",
+            href: "https://www.youtube.com/@TiagoM_Music",
+            tags: ["Ableton Live", "Vital", "Mixing & Mastering"],
+        },
+        ttt: {
+            hash: "tic-tac-toe",
+            cat: "software",
+            img: "assets/tictactoe.jpg",
+            href: "https://github.com/Jaymsss15/Ultimate-Tic-Tac-Toe",
+            tags: [],
+        },
+        re: {
+            hash: "real-estate",
+            cat: "software",
+            img: "assets/realestate.jpg",
+            href: "https://github.com/Jaymsss15/Real-Estate-Website",
+            tags: [],
+        },
+        ag: {
+            hash: "animals-game",
+            cat: "software",
+            img: "assets/animals.jpg",
+            href: "https://github.com/Jaymsss15/Animals-Game",
+            tags: [],
+        },
+    };
+    const order = Object.keys(P);
+    const name = (k) => P[k].name || L.projects[k].name;
+    const tagList = (a) =>
+        a.length
+            ? `<ul class="tags">${a.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>`
+            : "";
+
+    /* ---------- Render da página ---------- */
+    function render() {
+        L = TM[lang];
+        document.documentElement.lang = lang;
+        $$("[data-t]").forEach((el) => {
+            const v = get(el.dataset.t);
+            if (typeof v !== "string") return;
+            if (el.hasAttribute("data-html")) el.innerHTML = v;
+            else el.textContent = v;
         });
+        $("#lang").textContent = lang === "en" ? "PT" : "EN";
+        $("#lang").setAttribute(
+            "aria-label",
+            lang === "en" ? "Mudar para português" : "Switch to English",
+        );
+        $("#facts").innerHTML = L.facts
+            .map(([n, t]) => `<li><b>${esc(n)}</b><span>${esc(t)}</span></li>`)
+            .join("");
+
+        $("#feature").innerHTML = ["alma", "tmverb", "sueca"]
+            .map((k, i) => {
+                const p = L.projects[k];
+                return `<button class="proj reveal${i === 0 ? " wide" : ""}" style="--d:${i}" data-open="${k}">
+      <span class="stage"><span class="shot ${P[k].w}"><img src="${P[k].img}" alt="" loading="lazy"></span></span>
+      <span class="info"><span class="kind">${esc(p.kind)}</span><span class="h">${esc(name(k))}</span><span class="line">${esc(p.line)}</span>
+      <span class="row"><span class="mstats">${p.stats
+          .slice(0, 3)
+          .map(
+              ([n, l]) => `<span><b>${esc(n)}</b><span>${esc(l)}</span></span>`,
+          )
+          .join("")}</span>
+      </span><span class="go">${esc(L.open)}</span></span></button>`;
+            })
+            .join("");
+
+        const f = $("#seg").dataset.f || "all";
+        $("#seg").innerHTML = ["all", "software", "music"]
+            .map(
+                (c) =>
+                    `<button data-f="${c}" aria-pressed="${c === f}">${esc(L.filters[c])}</button>`,
+            )
+            .join("");
+        $("#more").innerHTML = ["fall", "ttt", "re", "ag"]
+            .map((k) => {
+                const p = L.projects[k],
+                    d = P[k];
+                return `<li data-cat="${d.cat}" ${f !== "all" && f !== d.cat ? "hidden" : ""}><button data-open="${k}">
+      <span class="th${d.video ? " music" : ""}">${d.img ? `<img src="${d.img}" alt="" loading="lazy">` : d.video ? `<img src="https://i.ytimg.com/vi/${d.video}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><i aria-hidden="true">▶</i>` : ""}</span>
+      <span><span class="k">${esc(p.kind)}</span><span class="n">${esc(name(k))}</span></span>
+      <span class="d">${esc(p.text)}</span><span class="a" aria-hidden="true">→</span></button></li>`;
+            })
+            .join("");
+
+        $("#beyond").innerHTML = L.beyond
+            .map(([k, v]) => `<li><b>${esc(k)}</b><span>${esc(v)}</span></li>`)
+            .join("");
+        $("#journey").innerHTML = L.journey
+            .map(
+                (
+                    j,
+                    i,
+                ) => `<li class="reveal${i === 0 ? " now" : ""}" style="--d:${i}"><span class="dotj"></span><div class="card">
+    <span class="w">${esc(j.when)}</span><h4>${esc(j.title)}</h4>
+    ${j.org ? `<p class="role">${esc(j.sub)} <a href="${esc(j.href)}">${esc(j.org)}</a></p>` : ""}${j.text ? `<p>${esc(j.text)}</p>` : ""}
+    ${j.list ? `<ul>${j.list.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>` : ""}${tagList(j.tags)}</div></li>`,
+            )
+            .join("");
+        $("#socials").innerHTML = TM.links
+            .map(
+                (l) =>
+                    `<li><a href="${esc(l.href)}"><span><b>${esc(l.k)}</b><span>${esc(l.v)}</span></span>↗</a></li>`,
+            )
+            .join("");
+        kit.labels();
+        word.restart();
+        watchReveal();
+        onScroll();
+        if (cur) openSheet(cur, true);
     }
 
-    buttons.forEach((b) =>
-        b.addEventListener("click", () => applyFilter(b.dataset.filter)),
+    /* ---------- Revelar ao aparecer ---------- */
+    const revealIO = new IntersectionObserver(
+        (es) =>
+            es.forEach((e) => {
+                if (e.isIntersecting) {
+                    e.target.classList.add("in");
+                    revealIO.unobserve(e.target);
+                }
+            }),
+        { threshold: 0.15 },
     );
-})();
+    function watchReveal() {
+        $$(".reveal:not(.in)").forEach((el) => revealIO.observe(el));
+    }
 
-/* ==========================================================================
-   HOME: palavras a rodar e onda sonora animada
-   ========================================================================== */
-(function () {
-    const reduceMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)",
-    ).matches;
+    /* ---------- Palavra rotativa ---------- */
+    const word = (() => {
+        const el = $("#word");
+        let i = 0,
+            timer,
+            t2;
+        const swap = () => {
+            el.classList.add("out");
+            t2 = setTimeout(() => {
+                el.textContent = L.words[i];
+                el.classList.remove("out");
+                el.classList.add("pre");
+                void el.offsetWidth;
+                el.classList.remove("pre");
+            }, 450);
+        };
+        return {
+            restart() {
+                clearInterval(timer);
+                clearTimeout(t2);
+                i = 0;
+                el.className = "rot-word";
+                el.textContent = L.words[0];
+                if (!reduce)
+                    timer = setInterval(() => {
+                        i = (i + 1) % L.words.length;
+                        swap();
+                    }, 2600);
+            },
+        };
+    })();
 
-    // ---- "I build ___" ------------------------------------------------------
-    const word = document.querySelector(".rot-word");
-    if (word) {
-        let index = 0;
-        const words = () => translations[currentLang]["rot-words"];
-
-        // lê sempre a palavra no idioma atual (mesmo que mude a meio da animação)
-        const current = () => words()[index];
-
-        function swap() {
-            if (reduceMotion) {
-                word.textContent = current();
+    /* ---------- Ferramentas: caixa com física ---------- */
+    const kit = (() => {
+        const pit = $("#pit"),
+            btns = $("#kitBtns"),
+            list = $("#kitList");
+        let balls = [],
+            W = 0,
+            H = 0,
+            run = false,
+            started = false,
+            grab = null,
+            last = 0,
+            quiet = 0,
+            active = -1;
+        const make = () => {
+            const tools = TM.en.toolkit;
+            pit.innerHTML = "";
+            balls = [];
+            tools.forEach(([, items], c) =>
+                items.forEach((label) => {
+                    const d = Math.max(
+                            84,
+                            Math.min(150, 44 + label.length * 9),
+                        ),
+                        el = document.createElement("div");
+                    el.className = "ball c" + c;
+                    el.textContent = label;
+                    el.style.width = el.style.height = d + "px";
+                    pit.appendChild(el);
+                    balls.push({
+                        el,
+                        c,
+                        base: d,
+                        r: d / 2,
+                        x: 0,
+                        y: 0,
+                        vx: 0,
+                        vy: 0,
+                    });
+                }),
+            );
+        };
+        const place = (b) =>
+            (b.el.style.transform = `translate(${b.x - b.r}px,${b.y - b.r}px)`);
+        const spawn = () => {
+            W = pit.clientWidth;
+            H = pit.clientHeight;
+            const k = Math.max(0.6, Math.min(1, W / 1000));
+            balls.forEach((b) => {
+                const d = Math.round(b.base * k);
+                b.r = d / 2;
+                b.el.style.width = b.el.style.height = d + "px";
+                b.el.style.fontSize =
+                    d > 110 ? "16px" : d < 70 ? "13px" : "14px";
+            });
+            balls.forEach((b, i) => {
+                b.x = b.r + Math.random() * (W - 2 * b.r);
+                b.y = -60 - i * 55;
+                b.vx = (Math.random() - 0.5) * 120;
+                b.vy = 0;
+                place(b);
+            });
+        };
+        function step(dt) {
+            const g = 1500;
+            balls.forEach((b) => {
+                if (b === grab?.b) return;
+                b.vy += g * dt;
+                b.x += b.vx * dt;
+                b.y += b.vy * dt;
+                if (b.x < b.r) {
+                    b.x = b.r;
+                    b.vx *= -0.55;
+                }
+                if (b.x > W - b.r) {
+                    b.x = W - b.r;
+                    b.vx *= -0.55;
+                }
+                if (b.y > H - b.r) {
+                    b.y = H - b.r;
+                    b.vy *= -0.45;
+                    b.vx *= 0.96;
+                    if (Math.abs(b.vy) < 30) b.vy = 0;
+                }
+            });
+            for (let it = 0; it < 4; it++)
+                for (let i = 0; i < balls.length; i++)
+                    for (let j = i + 1; j < balls.length; j++) {
+                        const a = balls[i],
+                            b = balls[j],
+                            dx = b.x - a.x,
+                            dy = b.y - a.y,
+                            dist = Math.hypot(dx, dy) || 0.01,
+                            min = a.r + b.r;
+                        if (dist >= min) continue;
+                        const nx = dx / dist,
+                            ny = dy / dist,
+                            push = (min - dist) / 2;
+                        const fa = a === grab?.b ? 0 : b === grab?.b ? 2 : 1,
+                            fb = 2 - fa;
+                        a.x -= nx * push * fa;
+                        a.y -= ny * push * fa;
+                        b.x += nx * push * fb;
+                        b.y += ny * push * fb;
+                        const rel = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
+                        if (rel < 0) {
+                            const k = -rel * 0.7;
+                            a.vx -= nx * k;
+                            a.vy -= ny * k;
+                            b.vx += nx * k;
+                            b.vy += ny * k;
+                        }
+                    }
+            balls.forEach((b) => {
+                b.y = Math.min(b.y, H - b.r);
+                b.x = Math.max(b.r, Math.min(W - b.r, b.x));
+                place(b);
+            });
+        }
+        function loop(now) {
+            if (!run) return;
+            const dt = Math.min(0.033, last ? (now - last) / 1000 : 0.016);
+            last = now;
+            step(dt / 2);
+            step(dt / 2);
+            const moving =
+                grab ||
+                balls.some(
+                    (b) => Math.abs(b.vx) + Math.abs(b.vy) > 12 || b.y < 0,
+                );
+            quiet = moving ? 0 : quiet + dt;
+            if (quiet > 1.5) {
+                run = false;
                 return;
             }
-            word.classList.add("out");
-            setTimeout(() => {
-                word.textContent = current();
-                word.classList.remove("out");
-                word.classList.add("pre");
-                void word.offsetWidth;
-                word.classList.remove("pre");
-            }, 450);
+            requestAnimationFrame(loop);
         }
-
-        setInterval(() => {
-            index = (index + 1) % words().length;
-            swap();
-        }, 2600);
-
-        document.addEventListener("langchange", () => {
-            word.textContent = current();
-        });
-    }
-
-    // ---- Onda sonora (canvas) -------------------------------------------------
-    const canvas = document.querySelector(".hero-wave");
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    let w = 0,
-        h = 0,
-        running = false,
-        t = 0,
-        last = 0;
-    let energy = 0.35, // amplitude atual
-        target = 0.35; // amplitude pedida pelo rato
-    let mouseX = 0.5;
-
-    function resize() {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        w = canvas.clientWidth;
-        h = canvas.clientHeight;
-        canvas.width = Math.round(w * dpr);
-        canvas.height = Math.round(h * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-
-    const layers = [
-        { freq: 1.6, speed: 0.9, amp: 1.0, alpha: 0.85, width: 1.6 },
-        { freq: 2.4, speed: -0.6, amp: 0.65, alpha: 0.35, width: 1.2 },
-        { freq: 3.7, speed: 1.4, amp: 0.4, alpha: 0.18, width: 1 },
-    ];
-
-    function draw() {
-        ctx.clearRect(0, 0, w, h);
-        const mid = h / 2;
-        layers.forEach((L) => {
-            ctx.beginPath();
-            for (let x = 0; x <= w; x += 2) {
-                const u = x / w;
-                // janela: a onda morre nas pontas e cresce perto do rato
-                const edge = Math.sin(Math.PI * u);
-                const focus = Math.exp(-Math.pow((u - mouseX) / 0.28, 2));
-                const env = edge * (0.45 + 0.55 * focus);
-                const y =
-                    mid +
-                    Math.sin(u * Math.PI * 2 * L.freq + t * L.speed) *
-                        Math.sin(u * Math.PI * 7 - t * 0.5) *
-                        env *
-                        L.amp *
-                        energy *
-                        (h * 0.45);
-                x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
-            }
-            ctx.strokeStyle = `rgba(255,255,255,${L.alpha})`;
-            ctx.lineWidth = L.width;
-            ctx.stroke();
-        });
-    }
-
-    function tick(now) {
-        if (!running) return;
-        const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
-        last = now;
-        t += dt * 2;
-        energy += (target - energy) * Math.min(1, dt * 3);
-        target += (0.35 - target) * Math.min(1, dt * 0.8); // volta ao repouso
-        draw();
-        requestAnimationFrame(tick);
-    }
-
-    // o rato "excita" a onda (como um sinal a entrar)
-    document.getElementById("profile").addEventListener("pointermove", (e) => {
-        const r = canvas.getBoundingClientRect();
-        mouseX = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
-        target = Math.min(1, target + 0.04);
-    });
-
-    window.addEventListener("resize", () => {
-        resize();
-        if (!running) draw();
-    });
-
-    const observer = new IntersectionObserver((entries) => {
-        const visible = entries[0].isIntersecting;
-        if (visible) {
-            resize();
-            if (reduceMotion) {
-                draw();
-            } else if (!running) {
-                running = true;
+        const wake = () => {
+            if (!run && !reduce) {
+                run = true;
                 last = 0;
-                requestAnimationFrame(tick);
+                quiet = 0;
+                requestAnimationFrame(loop);
             }
-        } else {
-            running = false;
+        };
+        const kick = (c) => {
+            active = c;
+            balls.forEach((b) => {
+                const hit = c === -1 || b.c === c;
+                b.el.classList.toggle("dim", c !== -1 && !hit);
+                b.el.classList.toggle("hi", c !== -1 && hit);
+                if (hit) {
+                    b.vy = -700 - Math.random() * 400;
+                    b.vx = (Math.random() - 0.5) * 700;
+                }
+            });
+            wake();
+        };
+        // Agarrar e atirar
+        pit.addEventListener("pointerdown", (e) => {
+            const el = e.target.closest(".ball");
+            if (!el) return;
+            const b = balls.find((x) => x.el === el),
+                r = pit.getBoundingClientRect();
+            grab = {
+                b,
+                ox: e.clientX - r.left - b.x,
+                oy: e.clientY - r.top - b.y,
+                px: e.clientX,
+                py: e.clientY,
+                t: performance.now(),
+            };
+            el.classList.add("grab");
+            pit.setPointerCapture(e.pointerId);
+            e.preventDefault();
+            wake();
+        });
+        pit.addEventListener("pointermove", (e) => {
+            if (!grab) return;
+            const r = pit.getBoundingClientRect(),
+                now = performance.now(),
+                dt = Math.max(0.008, (now - grab.t) / 1000),
+                b = grab.b;
+            b.vx = (e.clientX - grab.px) / dt;
+            b.vy = (e.clientY - grab.py) / dt;
+            b.x = Math.max(
+                b.r,
+                Math.min(W - b.r, e.clientX - r.left - grab.ox),
+            );
+            b.y = Math.max(b.r, Math.min(H - b.r, e.clientY - r.top - grab.oy));
+            grab.px = e.clientX;
+            grab.py = e.clientY;
+            grab.t = now;
+            place(b);
+        });
+        const drop = () => {
+            if (!grab) return;
+            grab.b.el.classList.remove("grab");
+            const b = grab.b;
+            b.vx = Math.max(-2200, Math.min(2200, b.vx));
+            b.vy = Math.max(-2200, Math.min(2200, b.vy));
+            grab = null;
+            wake();
+        };
+        pit.addEventListener("pointerup", drop);
+        pit.addEventListener("pointercancel", drop);
+        btns.addEventListener("click", (e) => {
+            const b = e.target.closest("button");
+            if (!b) return;
+            const c = +b.dataset.c;
+            kick(c === active ? -1 : c);
+        });
+        const kitRO = new ResizeObserver(() => {
+            W = pit.clientWidth;
+            H = pit.clientHeight;
+            if (started) wake();
+        });
+        kitRO.observe(pit);
+        const kitIO = new IntersectionObserver(
+            ([e]) => {
+                if (e.isIntersecting && !started) {
+                    started = true;
+                    spawn();
+                    if (reduce) {
+                        balls.forEach((b, i) => {
+                            b.x = 70 + (i % 6) * ((W - 140) / 5);
+                            b.y = H - b.r - Math.floor(i / 6) * 120;
+                            place(b);
+                        });
+                    } else wake();
+                }
+            },
+            { threshold: 0.3 },
+        );
+        kitIO.observe(pit);
+        make();
+        return {
+            labels() {
+                btns.innerHTML =
+                    L.toolkit
+                        .map(
+                            ([k], c) =>
+                                `<button data-c="${c}"><i class="c${c}"></i>${esc(k)}</button>`,
+                        )
+                        .join("") +
+                    `<button data-c="-1">${esc(L.kitAll)}</button>`;
+                list.innerHTML = L.toolkit
+                    .map(
+                        ([k, v]) =>
+                            `<div><dt>${esc(k)}</dt><dd>${v.map(esc).join(", ")}</dd></div>`,
+                    )
+                    .join("");
+            },
+        };
+    })();
+
+    /* ---------- Folha do projeto ---------- */
+    const sheet = $("#sheet"),
+        body = $("#sBody");
+    let cur = null,
+        lastFocus = null;
+    function openSheet(k, keep) {
+        const top = body.scrollTop;
+        cur = k;
+        $("#sTitle").textContent = name(k);
+        $("#sPrev").setAttribute("aria-label", L.prev);
+        $("#sNext").setAttribute("aria-label", L.next);
+        $("#sClose").setAttribute("aria-label", L.close);
+        const c = Cases[k]
+            ? Cases[k](L, P, name(k))
+            : Cases.simple(L, P, k, name(k));
+        const nx = order[(order.indexOf(k) + 1) % order.length];
+        body.innerHTML =
+            c.html +
+            `<button class="next" data-open="${nx}"><span><small>${esc(L.next)}</small><b>${esc(name(nx))}</b></span><span class="nx" aria-hidden="true">→</span></button></div>`;
+        if (sheet.hidden) {
+            lastFocus = lastFocus || document.activeElement;
+            sheet.hidden = false;
+            document.body.classList.add("locked");
+        }
+        c.bind(body);
+        watchReveal();
+        body.scrollTop = keep ? top : 0;
+        if (!keep) body.focus({ preventScroll: true });
+    }
+    function closeSheet() {
+        if (sheet.hidden) return;
+        sheet.hidden = true;
+        cur = null;
+        body.innerHTML = "";
+        document.body.classList.remove("locked");
+        if (lastFocus && document.contains(lastFocus))
+            lastFocus.focus({ preventScroll: true });
+        lastFocus = null;
+    }
+    const fromHash = () => {
+        const h = location.hash.slice(1),
+            k = order.find((x) => P[x].hash === h);
+        if (k) openSheet(k);
+        else closeSheet();
+    };
+    const go = (k) => {
+        location.hash = P[k].hash;
+    };
+    document.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-open]");
+        if (b) {
+            e.preventDefault();
+            if (sheet.hidden) lastFocus = b;
+            go(b.dataset.open);
         }
     });
-    observer.observe(canvas);
-})();
+    $("#sClose").addEventListener("click", () => {
+        location.hash = "work";
+    });
+    $("#sPrev").addEventListener("click", () =>
+        go(order[(order.indexOf(cur) - 1 + order.length) % order.length]),
+    );
+    $("#sNext").addEventListener("click", () =>
+        go(order[(order.indexOf(cur) + 1) % order.length]),
+    );
+    addEventListener("hashchange", fromHash);
+    addEventListener("keydown", (e) => {
+        if (sheet.hidden) return;
+        if (e.key === "Escape") location.hash = "work";
+        const t = e.target;
+        if (t.closest && (t.closest(".xy") || t.matches("input"))) return;
+        if (e.key === "ArrowRight") $("#sNext").click();
+        if (e.key === "ArrowLeft") $("#sPrev").click();
+    });
 
-/* ==========================================================================
-   CONTACT: copiar email
-   ========================================================================== */
-(function () {
-    const btn = document.querySelector(".copy-btn");
-    if (!btn) return;
-    let timer;
+    /* ---------- Filtro ---------- */
+    $("#seg").addEventListener("click", (e) => {
+        const b = e.target.closest("button");
+        if (!b) return;
+        $("#seg").dataset.f = b.dataset.f;
+        $$("#seg button").forEach((x) =>
+            x.setAttribute("aria-pressed", x === b),
+        );
+        $$("#more li").forEach(
+            (li) =>
+                (li.hidden = !(
+                    b.dataset.f === "all" || li.dataset.cat === b.dataset.f
+                )),
+        );
+    });
 
-    async function copy(text) {
-        try {
-            await navigator.clipboard.writeText(text);
-            return true;
-        } catch {
-            // alternativa para browsers/contextos sem Clipboard API
-            const ta = document.createElement("textarea");
-            ta.value = text;
-            ta.style.position = "fixed";
-            ta.style.opacity = "0";
-            document.body.appendChild(ta);
-            ta.select();
-            const ok = document.execCommand("copy");
-            ta.remove();
-            return ok;
+    /* ---------- Scroll: navegação, progresso e percurso ---------- */
+    const navLinks = $$(".links a"),
+        secs = navLinks.map((a) => $(a.getAttribute("href")));
+    function onScroll() {
+        const max = document.documentElement.scrollHeight - innerHeight;
+        $("#prog").style.width = (max > 0 ? (scrollY / max) * 100 : 0) + "%";
+        let on = -1;
+        secs.forEach((s, i) => {
+            if (s.getBoundingClientRect().top < innerHeight * 0.45) on = i;
+        });
+        navLinks.forEach((a, i) => a.classList.toggle("on", i === on));
+        // A linha do percurso enche à medida que se lê
+        const wrap = $("#journeyWrap"),
+            r = wrap.getBoundingClientRect();
+        const fill = Math.max(
+            0,
+            Math.min(r.height, innerHeight * 0.62 - r.top),
+        );
+        $("#rail").style.height = fill + "px";
+        $$("#journey > li").forEach((li) =>
+            li.classList.toggle("lit", li.offsetTop + 30 <= fill),
+        );
+    }
+    addEventListener("scroll", onScroll, { passive: true });
+    addEventListener("resize", onScroll);
+
+    /* ---------- Ondas calmas ---------- */
+    {
+        const cv = $("#waves"),
+            cx = cv.getContext("2d");
+        let W = 0,
+            H = 0,
+            dpr = 1,
+            run = true,
+            px = 0.7,
+            tx = 0.7;
+        const size = () => {
+            dpr = Math.min(2, devicePixelRatio || 1);
+            W = cv.clientWidth;
+            H = cv.clientHeight;
+            cv.width = W * dpr;
+            cv.height = H * dpr;
+            if (reduce) draw(0);
+        };
+        const wavesRO = new ResizeObserver(size);
+        wavesRO.observe(cv);
+        $(".hero").addEventListener("pointermove", (e) => {
+            tx = e.clientX / innerWidth;
+        });
+        const wavesIO = new IntersectionObserver(([e]) => {
+            run = e.isIntersecting;
+            if (run && !reduce) requestAnimationFrame(draw);
+        });
+        wavesIO.observe(cv);
+        const N = 16;
+        // Notas musicais (mínima, semínima, colcheia, semicolcheia e colcheias ligadas) a flutuar devagar
+        const head = (h, hollow) => {
+            cx.beginPath();
+            cx.ellipse(0, 0, 0.66 * h, 0.46 * h, -0.35, 0, Math.PI * 2);
+            if (hollow) {
+                cx.lineWidth = 0.2 * h;
+                cx.stroke();
+            } else cx.fill();
+        };
+        const stem = (h, x = 0) => {
+            cx.fillRect(x + 0.5 * h, -3 * h, 0.13 * h, 2.9 * h);
+        };
+        const flag = (h, y) => {
+            cx.beginPath();
+            cx.moveTo(0.6 * h, y);
+            cx.bezierCurveTo(
+                1.5 * h,
+                y + 0.8 * h,
+                1.6 * h,
+                y + 1.5 * h,
+                1.1 * h,
+                y + 2.2 * h,
+            );
+            cx.lineWidth = 0.16 * h;
+            cx.stroke();
+        };
+        const glyph = [
+            (h) => {
+                head(h, true);
+                stem(h);
+            },
+            (h) => {
+                head(h);
+                stem(h);
+            },
+            (h) => {
+                head(h);
+                stem(h);
+                flag(h, -3 * h);
+            },
+            (h) => {
+                head(h);
+                stem(h);
+                flag(h, -3 * h);
+                flag(h, -2.3 * h);
+            },
+            (h) => {
+                head(h);
+                stem(h);
+                cx.save();
+                cx.translate(2 * h, -0.3 * h);
+                head(h);
+                stem(h);
+                cx.restore();
+                cx.beginPath();
+                cx.moveTo(0.5 * h, -3 * h);
+                cx.lineTo(2.63 * h, -3.3 * h);
+                cx.lineTo(2.63 * h, -2.85 * h);
+                cx.lineTo(0.5 * h, -2.55 * h);
+                cx.closePath();
+                cx.fill();
+            },
+        ];
+        const rnd = (a, b) => a + Math.random() * (b - a);
+        const spawn = (n, fresh) => {
+            n.kind = Math.floor(Math.random() * glyph.length);
+            n.h = rnd(5.5, 9);
+            n.x = rnd(0.35, 1.02) * W;
+            n.y = rnd(0.15, 0.92) * H;
+            n.vx = rnd(-9, -4);
+            n.vy = rnd(-4, 2);
+            n.life = rnd(12, 22);
+            n.age = fresh ? 0 : rnd(0, n.life);
+            n.ph = rnd(0, 6.28);
+            n.rot = rnd(-0.25, 0.25);
+            return n;
+        };
+        let notes = [],
+            lastT = 0;
+        function drawNotes(t) {
+            if (!notes.length && W)
+                notes = Array.from({ length: W < 700 ? 7 : 14 }, () =>
+                    spawn({}, false),
+                );
+            const dt = Math.min(0.05, lastT ? t - lastT : 0);
+            lastT = t;
+            cx.strokeStyle = cx.fillStyle = "rgb(244,244,246)";
+            notes.forEach((n) => {
+                n.age += dt;
+                if (n.age > n.life) spawn(n, true);
+                n.x += n.vx * dt;
+                n.y += n.vy * dt;
+                cx.save();
+                cx.globalAlpha = 0.2 * Math.sin((Math.PI * n.age) / n.life);
+                cx.translate(n.x, n.y + Math.sin(t * 0.6 + n.ph) * 6);
+                cx.rotate(n.rot + Math.sin(t * 0.4 + n.ph) * 0.08);
+                glyph[n.kind](n.h);
+                cx.restore();
+            });
         }
+        function draw(ts) {
+            const t = (ts || 0) / 1000;
+            px += (tx - px) * 0.03;
+            cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            cx.clearRect(0, 0, W, H);
+            for (let l = 0; l < N; l++) {
+                const y0 = H * (0.18 + (l / N) * 0.7),
+                    k = l / N;
+                cx.beginPath();
+                for (let x = 0; x <= W; x += 8) {
+                    const u = x / W,
+                        bump = Math.exp(-((u - px) ** 2) / 0.05);
+                    const y =
+                        y0 +
+                        Math.sin(u * 6 + t * 0.35 + l * 0.45) *
+                            (6 + 14 * bump) *
+                            Math.sin(u * 2.2 - t * 0.2 + k * 3);
+                    x ? cx.lineTo(x, y) : cx.moveTo(x, y);
+                }
+                cx.strokeStyle =
+                    l === 7
+                        ? "rgba(255,255,255,.45)"
+                        : `rgba(244,244,246,${0.07 + 0.08 * Math.sin(k * Math.PI)})`;
+                cx.lineWidth = 1;
+                cx.stroke();
+            }
+            drawNotes(t);
+            if (run && !reduce) requestAnimationFrame(draw);
+        }
+        requestAnimationFrame(draw);
     }
 
-    btn.addEventListener("click", async () => {
-        const ok = await copy(btn.dataset.copy);
-        if (!ok) return;
-        const label = btn.querySelector(".copy-label");
-        btn.classList.add("copied");
-        label.textContent = translations[currentLang].copied;
-        clearTimeout(timer);
-        timer = setTimeout(() => {
-            btn.classList.remove("copied");
-            label.textContent = translations[currentLang].copy;
-        }, 1800);
+    /* ---------- Copiar email ---------- */
+    $("#copy").addEventListener("click", async (e) => {
+        const b = e.currentTarget;
+        try {
+            await navigator.clipboard.writeText(TM.email);
+            b.textContent = L.copied;
+        } catch {
+            b.textContent = L.copyFail;
+        }
+        setTimeout(() => (b.textContent = L.copy), 2000);
     });
-})();
+
+    /* ---------- Mudar de língua ---------- */
+    $("#lang").addEventListener("click", () => {
+        lang = lang === "en" ? "pt" : "en";
+        try {
+            localStorage.setItem("tm-lang", lang);
+        } catch {}
+        render();
+    });
+
+    render();
+    fromHash();
+}
