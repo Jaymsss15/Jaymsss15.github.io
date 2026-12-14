@@ -1211,7 +1211,7 @@ em {
 }
 .ring {
     fill: none;
-    stroke: var(--acc2);
+    stroke: var(--c, var(--acc2));
     stroke-width: 3;
     opacity: 0;
     transform-box: fill-box;
@@ -1223,7 +1223,7 @@ em {
 }
 .br {
     fill: none;
-    stroke: var(--acc);
+    stroke: var(--c, var(--acc));
     stroke-width: 2;
     stroke-dasharray: 400;
     stroke-dashoffset: 400;
@@ -1233,7 +1233,7 @@ em {
 }
 .node {
     fill: var(--bg2);
-    stroke: var(--acc);
+    stroke: var(--c, var(--acc));
     stroke-width: 2;
     opacity: 0;
     transition:
@@ -1243,7 +1243,7 @@ em {
         transform 0.5s var(--ease);
 }
 .node.on {
-    fill: var(--acc);
+    fill: var(--c, var(--acc));
 }
 .nlabel {
     fill: var(--mute);
@@ -1301,7 +1301,6 @@ em {
 .plug[data-ch="3"] .ring {
     opacity: 1;
     transform: none;
-    stroke: var(--acc);
 }
 .ktrack,
 .kval {
@@ -1315,7 +1314,7 @@ em {
     stroke: rgb(255 255 255/0.14);
 }
 .kval {
-    stroke: var(--acc);
+    stroke: var(--c, var(--acc));
     stroke-dasharray: 100;
     stroke-dashoffset: 100;
     transition:
@@ -1616,7 +1615,7 @@ em {
     display: block;
     height: 100%;
     width: 0;
-    background: var(--acc);
+    background: var(--c, var(--acc));
     border-radius: 3px;
     transition: width 0.8s var(--ease);
 }

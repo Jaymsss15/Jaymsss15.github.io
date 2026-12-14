@@ -53,6 +53,8 @@ window.Cases = (() => {
             d = P.alma;
         const kx = [106, 259, 412, 565, 718],
             ky = 211;
+        // Cores de cada macro, iguais às do plugin
+        const col = ["#01ede3", "#f19902", "#08ef45", "#ee0350", "#9603ee"];
         // Arco de 270° à volta de cada knob (como o valor de um knob real)
         const arc = (x) => {
             const r = 66,
@@ -64,13 +66,13 @@ window.Cases = (() => {
       <rect class="hl" x="328" y="16" width="186" height="36" rx="8"/>
       <g class="pname"><rect x="338" y="22" width="146" height="24" rx="3"/><text x="406" y="38.5" text-anchor="middle"></text></g>`;
         kx.forEach((x, m) => {
-            svg += `<circle class="ring" data-m="${m}" style="--i:${m}" cx="${x}" cy="${ky}" r="61"/>
-        <path class="ktrack" d="${arc(x)}" pathLength="100"/><path class="kval" data-m="${m}" d="${arc(x)}" pathLength="100"/>`;
+            svg += `<circle class="ring" data-m="${m}" style="--i:${m};--c:${col[m]}" cx="${x}" cy="${ky}" r="61"/>
+        <path class="ktrack" d="${arc(x)}" pathLength="100"/><path class="kval" data-m="${m}" style="--c:${col[m]}" d="${arc(x)}" pathLength="100"/>`;
             [-46, 0, 46].forEach((dx, e) => {
                 const nx = x + dx,
                     i = m * 3 + e;
-                svg += `<path class="br" data-m="${m}" data-e="${e}" style="--i:${i}" d="M${x} 312 C ${x} 420, ${nx} 440, ${nx} 548"/>
-          <circle class="node on" data-m="${m}" data-e="${e}" style="--i:${i}" cx="${nx}" cy="562" r="13"/>`;
+                svg += `<path class="br" data-m="${m}" data-e="${e}" style="--i:${i};--c:${col[m]}" d="M${x} 312 C ${x} 420, ${nx} 440, ${nx} 548"/>
+          <circle class="node on" data-m="${m}" data-e="${e}" style="--i:${i};--c:${col[m]}" cx="${nx}" cy="562" r="13"/>`;
             });
             svg += `<text class="nlabel" data-m="${m}" x="${x}" y="612" text-anchor="middle">${esc(d.macros[m])}</text>`;
         });
@@ -98,7 +100,7 @@ window.Cases = (() => {
           .join("")}</div>`;
         const fmap = `${modeSw}<div class="fmap">${d.macros.map((m, mi) => `<div class="frow"><b>${esc(m)}</b>${[0, 1, 2].map((e) => `<span class="chip" style="--i:${mi * 3 + e}">${dual(mi, e)}</span>`).join("")}</div>`).join("")}</div>`;
         const presets = `<div class="pre"><div class="pre-tabs">${d.presets.map((x, i) => `<button data-p="${i}" aria-pressed="${i === 1}">${esc(x.name)}</button>`).join("")}</div>
-      <ul class="meters">${d.macros.map((m, mi) => `<li data-m="${mi}"><b>${esc(m)}</b><span class="bar"><i></i></span><output>0%</output><span class="act"></span></li>`).join("")}</ul></div>`;
+      <ul class="meters">${d.macros.map((m, mi) => `<li data-m="${mi}" style="--c:${col[mi]}"><b>${esc(m)}</b><span class="bar"><i></i></span><output>0%</output><span class="act"></span></li>`).join("")}</ul></div>`;
         const extra = { 2: chain, 3: fmap, 4: presets };
         const html = `<div class="cs">${top(p, name, d.tags)}
       <section class="block story">
